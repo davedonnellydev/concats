@@ -177,6 +177,7 @@ textarea {
 }
 
 #result {
+  min-height: 5.5rem;
   overflow-wrap: anywhere;
 }
 
@@ -253,16 +254,21 @@ h2 {
   box-shadow: inset 0 -4px var(--edge);
 }
 
-/* The prefix is the one that gets long. */
+/* Start and end get their own lines, either side of the fields for each item. */
 .fields {
   display: grid;
-  grid-template-columns: 1fr 2.6fr repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
   padding: 1rem 1.25rem 0;
 }
 
 .fields label {
   min-width: 0;
+}
+
+.fields label:first-child,
+.fields label:last-child {
+  grid-column: 1 / -1;
 }
 
 .fields input {
@@ -274,7 +280,7 @@ h2 {
   border: 2px solid var(--edge);
   border-radius: 4px;
   color: inherit;
-  font: 400 1.0625rem "Atkinson Mono", ui-monospace, monospace;
+  font: 400 1rem "Atkinson Mono", ui-monospace, monospace;
 }
 
 .hint {
@@ -291,19 +297,10 @@ textarea:focus-visible {
   outline-offset: -3px;
 }
 
-@media (max-width: 68rem) {
-  .fields {
-    grid-template-columns: repeat(6, 1fr);
-  }
-  .fields label {
-    grid-column: span 2;
-  }
-  .fields .wide {
-    grid-column: span 4;
-  }
-}
-
 @media (max-width: 46rem) {
+  #result {
+    min-height: 11rem;
+  }
   .work {
     grid-template-columns: 1fr;
   }
