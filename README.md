@@ -7,9 +7,9 @@
 ## Features
 
 * The result updates as you type or paste
-* `IN ('A','B')` lists for SQL and JQL
-* `issue in linkedIssues('A') OR …` queries for JQL
-* Custom prefix, suffix and delimiter, remembered between visits
+* Set a prefix, suffix and delimiter for the items, and a start and end for the whole line
+* One-click presets for commas, SQL `IN ('A','B')` and Jira `issue in linkedIssues('A') OR …`
+* Your settings are remembered between visits
 * Light and dark themes, on desktop and mobile
 * A cat that grows a stripe for every item
 
