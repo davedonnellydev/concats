@@ -1,89 +1,49 @@
 # concats
 
-**concats** is a lightweight JIRA issue key concatenator built with React and Next.js. It allows users to input multiple JIRA issue keys and outputs them as a comma-separated string, facilitating easy sharing and management of issue lists.
+**concats** turns a list of values, such as JIRA issue keys, into one line you can paste into JQL, SQL or anything else.
 
-🔗 Live Demo: [https://dave-donnelly-concats.netlify.app/](https://dave-donnelly-concats.netlify.app/)
+🔗 Live: [https://dave-donnelly-concats.netlify.app/](https://dave-donnelly-concats.netlify.app/)
 
----
+## Features
 
-## ✨ Features
+* The result updates as you type or paste
+* `IN ('A','B')` lists for SQL and JQL
+* `issue in linkedIssues('A') OR …` queries for JQL
+* Custom prefix, suffix and delimiter, remembered between visits
+* Light and dark themes, on desktop and mobile
+* A cat that grows a stripe for every item
 
-* Input multiple JIRA-style issue keys (e.g., `PROJ-123`, `ABC-456`)
-* Automatically parses and concatenates them into a comma-separated string
-* Allows for custom prefixes and suffixes
-* Clean and responsive user interface
-* Built with React and Next.js
+Values are split on spaces and new lines. Your list never leaves the browser and isn't saved.
 
----
+## Development
 
-## 🛠️ Getting Started
+Needs Node.js 22.13 or later.
 
-### Prerequisites
-
-* Node.js (v14 or later)
-* npm or yarn package manager
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/davedonnellydev/concats.git
-   ```
-2. Navigate to the project directory:
-
-   ```bash
-   cd concats
-   ```
-3. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-4. Run the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
-
----
-
-## 📁 Project Structure
-
-```plaintext
-├── public/             # Static assets
-├── src/
-│   └── app/            # Main application
-│     └── components/   # Application components
-│     └── styles/       # Application style modules
-├── .gitignore
-├── README.md
-├── eslint.config.mjs   # ESLint configuration
-├── jsconfig.json       # JavaScript configuration
-├── next.config.mjs     # Next.js configuration
-├── package-lock.json
-├── package.json
+```bash
+npm install
+npm run dev      # start the dev server
+npm test         # run the tests
+npm run lint     # lint
+npm run build    # type-check and build to dist/
 ```
 
+## How it's built
 
+Plain TypeScript and CSS, built with [Vite](https://vite.dev). There are no runtime dependencies. The build puts the script, styles and fonts inside `index.html`, so the page loads in a single request.
 
----
+```plaintext
+├── index.html          # Page markup
+├── src/
+│   ├── concat.ts       # Turns the list into the result
+│   ├── main.ts         # Connects the page to concat.ts
+│   ├── style.css
+│   └── fonts/
+├── public/             # Icons and web manifest
+├── vite.config.ts      # Includes the inlining step
+└── netlify.toml        # Netlify build settings
+```
 
-## 📚 Learn More
-
-To learn more about Next.js and React, check out the following resources:
-
-* [Next.js Documentation](https://nextjs.org/docs) – learn about Next.js features and API.
-* [React Documentation](https://reactjs.org/docs/getting-started.html) – learn about React features and API.
-
----
-
-## 📄 License
+## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 

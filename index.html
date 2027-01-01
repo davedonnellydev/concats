@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concats</title>
+    <meta name="description" content="Turn a list of values into one line for SQL, JQL or anything else. Made by Dave Donnelly." />
+    <meta name="theme-color" content="#c7efcf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#333745" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <header>
+      <h1>concats</h1>
+      <p>Paste a list, get one line.</p>
+    </header>
+
+    <main>
+      <!-- The cat grows one stripe per item. -->
+      <div id="cat" class="cat" aria-hidden="true">
+        <svg class="cat-tail" viewBox="0 0 44 64" width="44" height="64">
+          <path class="line" d="M34 50C12 54 4 40 9 27c3-8 13-8 13 0" />
+          <path class="fur" d="M44 34H40c-10 0-16 8-16 17v5q0 4 4 4H44z" />
+        </svg>
+        <div class="cat-body"></div>
+        <svg class="cat-head" viewBox="0 0 64 72" width="64" height="72">
+          <path class="fur" d="M0 34h34v26H0z" />
+          <path class="fur" d="M12 30 13 7q0-3 3-1l10 8h14l10-8q3-2 3 1l1 23c0 14-9 22-21 22S12 44 12 30z" />
+          <path class="ink" d="M24 27a2.5 3.5 0 1 0 .1 0zM42 27a2.5 3.5 0 1 0 .1 0zM30 36h6l-3 3.500z" />
+          <path class="whisker" d="M33 39v2m0 0q-3 4-6 1m6-1q3 4 6 1M5 33l10 2M5 41l10-2M61 33l-10 2M61 41l-10-2" />
+          <rect class="fur paw" x="18" y="52" width="12" height="18" rx="6" />
+          <rect class="fur paw" x="36" y="52" width="12" height="18" rx="6" />
+        </svg>
+      </div>
+
+      <div class="work">
+        <section class="list">
+          <div class="bar">
+            <label for="input">Your list</label>
+            <span id="count">0 items</span>
+          </div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" autofocus placeholder="PROJ-101&#10;PROJ-102&#10;PROJ-103"></textarea>
+          <div class="actions">
+            <button id="clear" type="button" disabled>Clear list</button>
+          </div>
+        </section>
+
+        <div class="output">
+          <form id="format" autocomplete="off">
+            <fieldset>
+              <legend>Join it as</legend>
+              <label class="option">
+                <input type="radio" name="format" value="in" checked />
+                <span>IN list</span>
+                <code>IN ('A','B')</code>
+              </label>
+              <label class="option">
+                <input type="radio" name="format" value="linked" />
+                <span>Linked issues</span>
+                <code>(issue in linkedIssues('A') OR …)</code>
+              </label>
+              <label class="option">
+                <input type="radio" name="format" value="custom" />
+                <span>Custom</span>
+                <code>your own prefix, suffix and delimiter</code>
+              </label>
+              <div class="custom">
+                <label>Prefix <input type="text" name="prefix" spellcheck="false" autocapitalize="off" /></label>
+                <label>Suffix <input type="text" name="suffix" spellcheck="false" autocapitalize="off" /></label>
+                <label>Delimiter <input type="text" name="delimiter" value="," spellcheck="false" autocapitalize="off" /></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <section class="result">
+            <div class="bar"><label for="result">Result</label></div>
+            <textarea id="result" readonly spellcheck="false" placeholder="The joined line shows up here as you type."></textarea>
+            <div class="actions">
+              <button id="copy" class="primary" type="button" disabled>Copy result</button>
+              <span id="status" role="status"></span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
