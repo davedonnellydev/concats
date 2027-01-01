@@ -14,7 +14,6 @@
   <body>
     <header>
       <h1>concats</h1>
-      <p>Paste a list, get one line.</p>
     </header>
 
     <main>
@@ -48,30 +47,23 @@
         </section>
 
         <div class="output">
-          <form id="format" autocomplete="off">
-            <fieldset>
-              <legend>Join it as</legend>
-              <label class="option">
-                <input type="radio" name="format" value="in" checked />
-                <span>IN list</span>
-                <code>IN ('A','B')</code>
-              </label>
-              <label class="option">
-                <input type="radio" name="format" value="linked" />
-                <span>Linked issues</span>
-                <code>(issue in linkedIssues('A') OR …)</code>
-              </label>
-              <label class="option">
-                <input type="radio" name="format" value="custom" />
-                <span>Custom</span>
-                <code>your own prefix, suffix and delimiter</code>
-              </label>
-              <div class="custom">
-                <label>Prefix <input type="text" name="prefix" spellcheck="false" autocapitalize="off" /></label>
-                <label>Suffix <input type="text" name="suffix" spellcheck="false" autocapitalize="off" /></label>
-                <label>Delimiter <input type="text" name="delimiter" value="," spellcheck="false" autocapitalize="off" /></label>
+          <form id="wrapping" autocomplete="off">
+            <div class="bar">
+              <h2>Join it with</h2>
+              <div class="presets" role="group" aria-label="Fill in the fields for">
+                <button type="button" data-preset="commas">Commas</button>
+                <button type="button" data-preset="in">SQL IN</button>
+                <button type="button" data-preset="linked">Jira linked issues</button>
               </div>
-            </fieldset>
+            </div>
+            <div class="fields">
+              <label>Start <input type="text" name="start" spellcheck="false" autocapitalize="off" /></label>
+              <label class="wide">Prefix <input type="text" name="prefix" spellcheck="false" autocapitalize="off" /></label>
+              <label>Delimiter <input type="text" name="delimiter" value="," spellcheck="false" autocapitalize="off" /></label>
+              <label>Suffix <input type="text" name="suffix" spellcheck="false" autocapitalize="off" /></label>
+              <label>End <input type="text" name="end" spellcheck="false" autocapitalize="off" /></label>
+            </div>
+            <p class="hint">Prefix and suffix go around every item. Start and end are added once.</p>
           </form>
 
           <section class="result">

@@ -7,13 +7,34 @@
 ## Features
 
 * The result updates as you type or paste
-* `IN ('A','B')` lists for SQL and JQL
-* `issue in linkedIssues('A') OR …` queries for JQL
-* Custom prefix, suffix and delimiter, remembered between visits
+* Five fields control how the list is joined, and are remembered between visits
+* One-click presets for commas, SQL IN and Jira linked issues
 * Light and dark themes, on desktop and mobile
 * A cat that grows a stripe for every item
 
 Values are split on spaces and new lines. Your list never leaves the browser and isn't saved.
+
+## Joining a list
+
+The fields, in the order they appear on the page:
+
+| Field | What it does |
+| --- | --- |
+| Start | Added once, at the start of the line |
+| Prefix | Added before every item |
+| Delimiter | Added between items |
+| Suffix | Added after every item |
+| End | Added once, at the end of the line |
+
+Each preset fills in all five fields, which you can then edit. With the items `A` and `B`:
+
+| Preset | Result |
+| --- | --- |
+| Commas | `A,B` |
+| SQL IN | `IN ('A','B')` |
+| Jira linked issues | `(issue in linkedIssues('A') OR issue in linkedIssues('B'))` |
+
+Presets are defined in `src/concat.ts`, and each needs a matching button in `index.html`.
 
 ## Development
 

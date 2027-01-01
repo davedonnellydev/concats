@@ -26,16 +26,39 @@ beforeEach(async () => {
 
 it("updates the result as you type", () => {
   type("#input", "A\nB");
-  expect(result()).toBe("IN ('A','B')");
+  expect(result()).toBe("A,B");
   expect($("#count").textContent).toBe("2 items");
+  type("[name=start]", "[");
+  type("[name=end]", "]");
+  expect(result()).toBe("[A,B]");
 });
 
-it("remembers the chosen format between visits", async () => {
-  $("[value=custom]").click();
-  type("[name=delimiter]", " | ");
+it("fills in the fields from a preset, which can then be edited", () => {
+  type("#input", "A\nB");
+  $("[data-preset=in]").click();
+  expect(result()).toBe("IN ('A','B')");
+  expect($("[data-preset=in]").getAttribute("aria-pressed")).toBe("true");
+  type("[name=start]", "NOT IN (");
+  expect(result()).toBe("NOT IN ('A','B')");
+  expect($("[data-preset=in]").getAttribute("aria-pressed")).toBe("false");
+});
+
+it("remembers the fields between visits", async () => {
+  $("[data-preset=linked]").click();
+  type("[name=delimiter]", " AND ");
   await load();
   type("#input", "A\nB");
-  expect(result()).toBe("A | B");
+  expect(result()).toBe("(issue in linkedIssues('A') AND issue in linkedIssues('B'))");
+});
+
+it("keeps custom settings saved by the previous version", async () => {
+  localStorage.setItem(
+    "concats:format",
+    JSON.stringify({ format: "custom", prefix: "<", suffix: ">", delimiter: "|" }),
+  );
+  await load();
+  type("#input", "A\nB");
+  expect(result()).toBe("<A>|<B>");
 });
 
 it("copies the result", async () => {
@@ -44,7 +67,7 @@ it("copies the result", async () => {
   type("#input", "A");
   $("#copy").click();
   await vi.waitFor(() => expect($("#status").textContent).toBe("Copied"));
-  expect(writeText).toHaveBeenCalledWith("IN ('A')");
+  expect(writeText).toHaveBeenCalledWith("A");
 });
 
 it("selects the result when copying is blocked", async () => {
