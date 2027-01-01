@@ -9,7 +9,8 @@
 * The result updates as you type or paste
 * Five fields control how the list is joined, and are remembered between visits
 * One-click presets for commas, SQL IN and Jira linked issues
-* Light and dark themes, on desktop and mobile
+* Light and dark modes: follows your device until you pick one with the sun or moon icon
+* Works on desktop and mobile
 * A cat that grows a stripe for every item
 
 Values are split on spaces and new lines. Your list never leaves the browser and isn't saved.
@@ -57,6 +58,7 @@ Plain TypeScript and CSS, built with [Vite](https://vite.dev). There are no runt
 ├── src/
 │   ├── concat.ts       # Turns the list into the result
 │   ├── main.ts         # Connects the page to concat.ts
+│   ├── theme.ts        # Light and dark mode button
 │   ├── style.css
 │   └── fonts/
 ├── public/             # Icons and web manifest

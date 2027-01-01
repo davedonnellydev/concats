@@ -21,6 +21,8 @@ const result = () => $<HTMLTextAreaElement>("#result").value;
 
 beforeEach(async () => {
   localStorage.clear();
+  delete document.documentElement.dataset.theme;
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {} }));
   await load();
 });
 
@@ -83,4 +85,19 @@ it("clears the list and returns focus to it", () => {
   $("#clear").click();
   expect(result()).toBe("");
   expect(document.activeElement).toBe($("#input"));
+});
+
+it("switches theme, and only saves a choice that differs from the device", () => {
+  const root = document.documentElement;
+  const shown = () => $("#theme svg:not([hidden])").getAttribute("class");
+  expect($("#theme").title).toBe("Switch to dark mode");
+  expect(shown()).toBe("moon");
+  $("#theme").click();
+  expect(root.dataset.theme).toBe("dark");
+  expect(localStorage.getItem("concats:theme")).toBe("dark");
+  expect($("#theme").title).toBe("Switch to light mode");
+  expect(shown()).toBe("sun");
+  $("#theme").click();
+  expect(root.dataset.theme).toBeUndefined();
+  expect(localStorage.getItem("concats:theme")).toBeNull();
 });

@@ -1,4 +1,5 @@
 import "./style.css";
+import "./theme";
 import { concat, PRESETS, type Wrapping } from "./concat";
 
 const STORAGE_KEY = "concats:format";
