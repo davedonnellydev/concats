@@ -9,7 +9,7 @@
 * The result updates as you type or paste
 * Five fields control how the list is joined, and are remembered between visits
 * One-click presets for commas, SQL IN and Jira linked issues
-* Light and dark modes: follows your device until you pick one with the button
+* Light and dark modes: follows your device until you pick one with the sun or moon icon
 * Works on desktop and mobile
 * A cat that grows a stripe for every item
 

@@ -224,6 +224,27 @@ button.primary:hover:enabled {
   background: var(--quiet);
 }
 
+#theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  border: 0;
+}
+
+#theme svg {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#theme svg[hidden] {
+  display: none;
+}
+
 button:disabled {
   opacity: 0.45;
   cursor: default;

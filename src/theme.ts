@@ -12,7 +12,10 @@ const currentTheme = () => (root.dataset.theme as Theme | undefined) ?? deviceTh
 
 function render() {
   const dark = currentTheme() === "dark";
-  button.textContent = dark ? "Light mode" : "Dark mode";
+  // The icon shows the theme you'd switch to.
+  button.querySelector(".moon")!.toggleAttribute("hidden", dark);
+  button.querySelector(".sun")!.toggleAttribute("hidden", !dark);
+  button.ariaLabel = button.title = `Switch to ${dark ? "light" : "dark"} mode`;
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
     meta.content = dark ? "#333745" : "#c7efcf";
   }
