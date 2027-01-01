@@ -13,30 +13,25 @@
 }
 
 :root {
-  color-scheme: light;
-  --page: #c7efcf;
-  --surface: #f1fbf3;
-  --chosen: #dcf5e1;
-  --ink: #333745;
-  --quiet: #566070;
-  --edge: #333745;
-  --on-ink: #f1fbf3;
+  color-scheme: light dark;
+  --page: light-dark(#c7efcf, #333745);
+  --surface: light-dark(#f1fbf3, #272a36);
+  --chosen: light-dark(#dcf5e1, #3b4150);
+  --ink: light-dark(#333745, #dff5e3);
+  --quiet: light-dark(#566070, #a9b9b4);
+  --edge: light-dark(#333745, #c7efcf);
+  --on-ink: light-dark(#f1fbf3, #272a36);
   --cat: #fe5f55;
   --stripe: #c93b36;
   --cat-ink: #333745;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #333745;
-    --surface: #272a36;
-    --chosen: #3b4150;
-    --ink: #dff5e3;
-    --quiet: #a9b9b4;
-    --edge: #c7efcf;
-    --on-ink: #272a36;
-  }
+/* Set by the theme button. Without it, the page follows the device. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -52,6 +47,15 @@ body {
   background: var(--page);
   color: var(--ink);
   font: 500 1.0625rem/1.5 "Atkinson Next", system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 84rem;
 }
 
 h1 {

@@ -10,10 +10,18 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // Runs before the first paint, so a saved theme never flashes the other one.
+      try {
+        const theme = localStorage.getItem("concats:theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <header>
       <h1>concats</h1>
+      <button id="theme" type="button">Dark mode</button>
     </header>
 
     <main>
